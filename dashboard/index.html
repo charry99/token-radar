@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what a launch would be worth — each with the steps to farm it.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="controls" aria-label="Board filters">
+  <label class="ctl grow">Search
+    <input id="q" type="search" placeholder="Protocol, category or chain…" autocomplete="off">
+  </label>
+  <label class="ctl">Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="ctl">Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label class="ctl">Min TVL
+    <select id="mintvl">
+      <option value="0">Any size</option>
+      <option value="10000000">$10M+</option>
+      <option value="50000000">$50M+ (watchlist floor)</option>
+      <option value="250000000">$250M+</option>
+      <option value="1000000000">$1B+</option>
+    </select>
+  </label>
+  <label class="ctl">Sort by
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Time without a token</option>
+    </select>
+  </label>
+  <label class="ctl check"><input id="wl" type="checkbox"> Watchlist only</label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<main class="layout">
+  <section class="boardwrap" aria-label="Ranked board">
+    <div class="boardhead"><h2>Launch board</h2><span id="shown" class="shown"></span></div>
+    <div class="tablescroll">
+      <table class="board">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Mult.</th><th class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Click a row for the full breakdown and its farm plan. “Multiple” is the market-cap-to-TVL ratio this protocol's category trades at today (see the model below).</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <p class="empty">Select a protocol to see how its implied value is built and the exact steps to farm it.</p>
+  </aside>
+</main>
+
+<section class="panel" id="modelpanel" aria-label="How the value is built">
+  <h2>How the implied value is built</h2>
+  <p class="formula">implied value = TVL × category multiple × growth × maturity × chain breadth</p>
+  <div class="modelgrid" id="modelgrid"></div>
+  <p class="note" id="modelnote"></p>
+</section>
+
+<section class="panel" id="livepanel" aria-label="Live token calibration">
+  <h2>Calibration: what live tokens trade at</h2>
+  <p class="note">These protocols already have a token. Their market-cap-to-TVL ratios are the market's own answer to “what is a protocol's token worth next to its TVL”, and the board's multiples are the medians of exactly these ratios — per category where at least five live peers exist, blended toward the global median otherwise.</p>
+  <div class="tablescroll">
+    <table class="board live">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </div>
+  <div class="catgrid" id="catgrid"></div>
+</section>
+
+<footer class="foot">
+  <p id="footline"></p>
+  <p>An implied value is this radar's estimate from the snapshot's figures, not a promise that a token will launch. A protocol “records no token” when its DefiLlama record carries none; that is a record, not proof. Farm plans are a starting checklist, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
